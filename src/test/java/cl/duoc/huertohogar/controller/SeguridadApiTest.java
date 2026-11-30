@@ -122,7 +122,8 @@ class SeguridadApiTest {
         String access = login("cliente@gmail.com", "cliente1").get("accessToken").asText();
         mvc.perform(post("/api/v1/auth/refresh").contentType(MediaType.APPLICATION_JSON)
                         .content("{\"refreshToken\":\"" + access + "\"}"))
-                .andExpect(status().isUnauthorized());
+                .andExpect(status().isUnauthorized())
+                .andExpect(jsonPath("$.mensaje").value("La sesión expiró o el token no es válido. Inicia sesión nuevamente."));
     }
 
     @Test

@@ -49,6 +49,11 @@ public class ManejadorErrores {
         return respuesta(HttpStatus.UNAUTHORIZED, "Correo o contraseña incorrectos.", null);
     }
 
+    @ExceptionHandler(TokenInvalidoException.class)
+    public ResponseEntity<ErrorResponse> tokenInvalido(TokenInvalidoException ex) {
+        return respuesta(HttpStatus.UNAUTHORIZED, ex.getMessage(), null);
+    }
+
     @ExceptionHandler(AccessDeniedException.class)
     public ResponseEntity<ErrorResponse> accesoDenegado(AccessDeniedException ex) {
         return respuesta(HttpStatus.FORBIDDEN, "No tienes permisos para realizar esta acción.", null);

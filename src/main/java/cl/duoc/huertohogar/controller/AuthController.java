@@ -16,7 +16,7 @@ import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
-import org.springframework.security.authentication.BadCredentialsException;
+import cl.duoc.huertohogar.exception.TokenInvalidoException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
@@ -59,7 +59,7 @@ public class AuthController {
             String correo = jwtService.correoDesdeRefresh(req.refreshToken());
             return emitirTokens(usuarioService.buscarPorCorreo(correo));
         } catch (JwtException | IllegalArgumentException e) {
-            throw new BadCredentialsException("Refresh token inválido o expirado");
+            throw new TokenInvalidoException("La sesión expiró o el token no es válido. Inicia sesión nuevamente.");
         }
     }
 
